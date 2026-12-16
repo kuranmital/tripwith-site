@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BGJ69Q98YD.com.fintekmedia.travelplannr"],
+        "components": [
+          { "/": "/join/*", "comment": "Invite to a trip" },
+          { "/": "/friend/*", "comment": "Friend invite" }
+        ]
+      }
+    ]
+  }
+}
