@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap to be friends</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tap to be friends">
+<meta property="og:description" content="Plan trips together.">
+<meta property="og:site_name" content="TripWith">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tripswith.app/friend/">
+<meta property="og:image" content="https://tripswith.app/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 32px 32px 48px; display: flex; flex-direction: column;
+         align-items: center; background: #23262F; color: #F7F2E8; font: 17px/1.4 -apple-system, system-ui, sans-serif; text-align: center; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  img { width: 120px; height: 120px; }
+  h1 { font: 600 30px/1.2 ui-serif, "New York", Georgia, serif; margin: 16px 0 0; max-width: 12em; }
+  ol { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 360px; }
+  li { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  b { width: 20px; font: 400 24px/1 ui-serif, "New York", Georgia, serif; }
+  a { flex: 1; box-sizing: border-box; min-height: 50px; display: grid; place-items: center; border: 1px solid #F7F2E8; border-radius: 12px;
+      color: #F7F2E8; font-weight: 600; text-decoration: none; }
+  a.main { background: #F7F2E8; color: #23262F; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="/logo.png" alt="">
+    <h1 id="title">Update TripWith to accept your invite</h1>
+  </main>
+  <ol id="steps">
+    <li><b>1</b><a class="main" id="update" href="itms-beta://">Update TripWith</a></li>
+    <li><b>2</b><a id="accept" href="#">Accept invite</a></li>
+  </ol>
+  <script>
+    // The app opens these links by itself; this page only shows where it couldn't (an older app, or none).
+    // The invite is after ?code=, or in the path for links sent before build 8.
+    var parts = location.pathname.split('/').filter(Boolean);
+    var kind = parts[0], code = new URLSearchParams(location.search).get('code') || parts[1];
+    if ((kind === 'join' || kind === 'friend') && /^[A-Za-z0-9_-]+$/.test(code || '')) {
+      document.getElementById('accept').href = 'tripwith://' + kind + '/' + code;
+    } else {
+      document.title = document.getElementById('title').textContent = 'TripWith';
+      document.getElementById('steps').hidden = true;
+    }
+    // TestFlight isn't on this device: its App Store page.
+    document.getElementById('update').addEventListener('click', function () {
+      setTimeout(function () {
+        if (!document.hidden) location.href = 'https://apps.apple.com/app/testflight/id899247664';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
